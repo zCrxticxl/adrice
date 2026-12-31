@@ -22,7 +22,7 @@ mkdir -p "$PROFILE_DIR"
 
 # ══════════════════════════ palette (truecolor) ══════════════════════════
 ESC=$'\e'
-RST="$ESC[0m"; BOLD="$ESC[1m"; E39="$ESC[39m"
+RST="${ESC}[0m"; BOLD="${ESC}[1m"; E39="${ESC}[39m"
 fgc(){ printf '\e[38;2;%d;%d;%dm' "$((16#${1:0:2}))" "$((16#${1:2:2}))" "$((16#${1:4:2}))"; }
 
 C_ACC=$(fgc 89b4fa)   # blue
@@ -35,10 +35,10 @@ OK=$(fgc a6e3a1); WARN=$(fgc f9e2af); ERR=$(fgc f38ba8); MUT=$(fgc 7f849c)
 
 # ══════════════════════════ ui primitives ══════════════════════════
 TUI_ACTIVE=0
-tui_on(){ printf '%s' "$ESC[?1049h$ESC[?25l"; TUI_ACTIVE=1; }
-tui_off(){ (( TUI_ACTIVE )) && printf '%s' "$ESC[?25h$ESC[?1049l"; TUI_ACTIVE=0; }
+tui_on(){ printf '%s' "${ESC}[?1049h${ESC}[?25l"; TUI_ACTIVE=1; }
+tui_off(){ (( TUI_ACTIVE )) && printf '%s' "${ESC}[?25h${ESC}[?1049l"; TUI_ACTIVE=0; }
 trap tui_off EXIT
-cls(){ printf '%s' "$ESC[2J$ESC[H"; }
+cls(){ printf '%s' "${ESC}[2J${ESC}[H"; }
 cols(){ tput cols 2>/dev/null || echo 80; }
 rows(){ tput lines 2>/dev/null || echo 24; }
 
@@ -216,8 +216,8 @@ menu(){
       up)    (( vn )) && { sel=$(( (sel - 1 + vn) % vn )); [[ -n $PV_CB ]] && $PV_CB "${vmap[sel]}"; } ;;
       down)  (( vn )) && { sel=$(( (sel + 1) % vn )); [[ -n $PV_CB ]] && $PV_CB "${vmap[sel]}"; } ;;
       enter) (( vn )) || continue; MENU_IDX=${vmap[sel]}; return 0 ;;
-      '/')   printf '\n   %s/%s ' "$C_ACC$BOLD" "$RST"; printf '%s' "$ESC[?25h"
-             IFS= read -r FQ < /dev/tty; printf '%s' "$ESC[?25l"
+      '/')   printf '\n   %s/%s ' "$C_ACC$BOLD" "$RST"; printf '%s' "${ESC}[?25h"
+             IFS= read -r FQ < /dev/tty; printf '%s' "${ESC}[?25l"
              rebuild=1 ;;
       u)     [[ -n ${UNDO_HOOK:-} ]] && $UNDO_HOOK ;;
       esc)   if [[ -n $FQ ]]; then FQ=""; rebuild=1; else return 1; fi ;;
@@ -254,9 +254,9 @@ working(){ # progress screen, no key wait
 ask(){ # ask PROMPT [default] → REPLY
   printf '\n   %s❯%s %s%s%s ' "$C_ACC$BOLD" "$RST" "$BOLD" "$1" "$RST"
   [[ -n ${2:-} ]] && printf '%s(%s)%s ' "$MUT" "$2" "$RST"
-  printf '%s' "$ESC[?25h"
+  printf '%s' "${ESC}[?25h"
   IFS= read -r REPLY < /dev/tty
-  printf '%s' "$ESC[?25l"
+  printf '%s' "${ESC}[?25l"
   [[ -z $REPLY && -n ${2:-} ]] && REPLY=$2
   [[ -n $REPLY ]]
 }
