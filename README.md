@@ -2,10 +2,10 @@
 
 # 🍚 adrice — AD HyperRice
 
-**Rice your entire Linux desktop from one TUI.** Single file, zero hard dependencies, live previews, one-key fixes, undo for everything.
+**Rice your entire Linux desktop from one TUI.** Single file, no required extras, live previews, one-key fixes and undo for appearance changes.
 
 [![Stars](https://img.shields.io/github/stars/zCrxticxl/adrice?style=for-the-badge&logo=github&color=7c5cff&labelColor=0b0d14)](https://github.com/zCrxticxl/adrice/stargazers)
-[![License](https://img.shields.io/github/license/zCrxticxl/adrice?style=for-the-badge&color=38bdf8&labelColor=0b0d14)](LICENSE)
+[![License](https://img.shields.io/badge/license-source--available%20%C2%B7%20non--commercial-38bdf8?style=for-the-badge&labelColor=0b0d14)](LICENSE)
 [![Shell](https://img.shields.io/badge/pure-bash-4EAA25?style=for-the-badge&logo=gnubash&logoColor=white&labelColor=0b0d14)](adrice.sh)
 
 ![GNOME](https://img.shields.io/badge/GNOME-4A86CF?style=flat-square&logo=gnome&logoColor=white)
@@ -44,7 +44,7 @@ The highlighted theme, icon set, cursor, font or wallpaper is applied **instantl
 - **Flatpak theme sync** — one fix for "my theme doesn't apply to flatpak apps"
 - **Auto day/night** — systemd user timers switch profiles at your times
 - **Get themes & fonts** — curated downloads: Nordic, Orchis, Papirus, Tela, Bibata, Nerd Fonts…
-- **Undo everything** — every change logged, `u` undoes, history rolls back to any point; pre-adrice state auto-saved as `_original`
+- **Undo** — every appearance change is logged (packages installed by the doctor stay installed), `u` undoes, history rolls back to any point; pre-adrice state auto-saved as `_original`
 - **Profiles + sharing** — export full looks as tar (incl. themes + wallpaper), import from file **or URL**
 
 ## 🚀 Install
@@ -55,7 +55,7 @@ cd adrice && chmod +x adrice.sh
 ./adrice.sh
 ```
 
-Requirements: `bash` ≥ 4 + truecolor terminal. Everything else is optional — **the built-in doctor installs it for you**.
+Requirements: `bash` ≥ 4 + truecolor terminal. Everything else is optional, for example ImageMagick for wallpaper themes — **the built-in doctor can install it for you**.
 
 ## ⌨️ CLI
 
